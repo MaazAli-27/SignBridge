@@ -78,6 +78,17 @@ To print all 100 words:
 python -c "import torch; print(torch.load('asl_model.pt')['words'])"
 ```
 
+## Vocabulary
+
+| Group | Words |
+|---|---|
+| A–B | accident, africa, all, apple, basketball, bed, before, bird, birthday, black, blue, book, bowling, brown, but |
+| C | can, candy, chair, change, cheat, city, clothes, color, computer, cook, cool, corn, cousin, cow |
+| D–G | dance, dark, deaf, decide, doctor, dog, drink, eat, enjoy, family, fine, finish, fish, forget, full, give, go, graduate |
+| H–M | hat, hearing, help, hot, how, jacket, kiss, language, last, later, letter, like, man, many, medicine, meet, mother |
+| N–S | need, no, now, orange, paint, paper, pink, pizza, play, pull, purple, right, same, school, secretary, shirt, short, son, study |
+| T–Y | table, tall, tell, thanksgiving, thin, thursday, time, walk, want, what, white, who, woman, work, wrong, year, yes |
+
 ## Model
 
 ### Preprocessing
