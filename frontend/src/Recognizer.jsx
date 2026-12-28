@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-const API = "http://localhost:8000/predict";
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = `${BASE.replace(/\/$/, "")}/predict`;
 const CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5.1675471629/";
 
 const part = (landmarks, count) =>
@@ -39,6 +40,7 @@ export default function Recognizer({ onBack }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    fetch(BASE).catch(() => {});
     let running = true;
     let stream;
     const holistic = getTracker();

@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import torch
 from fastapi import FastAPI, HTTPException
@@ -5,6 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from model import SELECT, SignModel, preprocess
+
+torch.set_num_threads(1)
 
 checkpoint = torch.load("asl_model.pt", map_location="cpu")
 model = SignModel(len(checkpoint["words"]))
@@ -14,7 +18,7 @@ model.eval()
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", os.getenv("ALLOWED_ORIGIN", "").rstrip("/")],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -22,6 +26,11 @@ app.add_middleware(
 
 class Clip(BaseModel):
     frames: list[list[list[float | None]]]
+
+
+@app.get("/")
+def health():
+    return {"status": "ok"}
 
 
 @app.post("/predict")
